@@ -1,28 +1,27 @@
-# Context is All You Need
+# Context Is All You Need
 
-A GitHub Pages-ready gallery of AI classroom experiments for faculty, curated and attributed to Marc Watkins.
+A static GitHub Pages-ready gallery of classroom AI experiments curated by Marc Watkins.
 
-## Deploy on GitHub Pages
+## Files
+
+- `index.html`
+- `styles.css`
+- `assets/`
+- `.nojekyll`
+
+## Publish On GitHub Pages
 
 1. Create a new GitHub repository.
-2. Upload the contents of this folder to the repository root:
-   - `index.html`
-   - `styles.css`
-   - `.nojekyll`
-   - `assets/`
-3. In GitHub, open `Settings` > `Pages`.
-4. Under `Build and deployment`, choose `Deploy from a branch`.
-5. Select the `main` branch and `/root`, then save.
-6. GitHub will publish the site at the URL shown in the Pages settings.
+2. Upload all files from this folder to the repository root.
+3. In GitHub, go to `Settings` -> `Pages`.
+4. Set the source to `Deploy from a branch`.
+5. Choose `main` and `/root`.
+6. Save.
 
-## Included Files
+GitHub will publish the site at:
 
-- `index.html` - the gallery page
-- `styles.css` - all page styling
-- `assets/ai-icon-sheet-a.png` - AI classroom icon artwork
-- `assets/ai-icon-sheet-b.png` - AI classroom icon artwork
-- `.nojekyll` - tells GitHub Pages to serve the static site directly
+```text
+https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/
+```
 
-## Attribution
-
-Curated and attributed to Marc Watkins. The gallery includes a transparent AI disclosure in the page footer section.
+No build step is required.

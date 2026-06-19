@@ -4,210 +4,398 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Context is All You Need | Marc Watkins</title>
-  <meta name="description" content="A presentation-ready gallery of AI classroom experiments for faculty, curated and attributed to Marc Watkins.">
+  <meta name="description" content="A rotating gallery of classroom-ready AI experiments faculty can adapt for students, curated by Marc Watkins.">
   <meta name="author" content="Marc Watkins">
   <meta property="og:title" content="Context is All You Need">
-  <meta property="og:description" content="A gallery of AI classroom experiments faculty can use with students.">
+  <meta property="og:description" content="A rotating gallery of AI classroom experiments faculty can preview, open, and adapt.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Roboto+Slab:wght@500;700;900&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600;700;800;900&family=Source+Sans+3:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#experiments">Skip to experiments</a>
+  <a class="skip-link" href="#preview-title">Skip to live preview</a>
 
-  <header class="poster-shell" id="top">
-    <nav class="top-strip" aria-label="Page navigation">
-      <a class="brand" href="#top" aria-label="Context is All You Need home">
-        <span class="brand-mark" aria-hidden="true">C</span>
-        <span>Context is All You Need</span>
-      </a>
-      <div class="nav-links">
-        <a href="#experiments">Gallery</a>
-        <a href="#classroom">Classroom Use</a>
-        <a href="#disclosure">Disclosure</a>
-      </div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Context is All You Need home">
+      <span class="brand-badge" aria-hidden="true"><img src="assets/icon-ai-literacy.png" alt=""></span>
+      <span class="brand-text"><strong>Context</strong><small>is all you need</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#gallery">Gallery</a>
+      <a href="#preview-title">Preview</a>
+      <a href="#disclosure">AI Disclosure</a>
+      <a class="substack-button" href="https://marcwatkins.substack.com/" target="_blank" rel="noopener">Substack</a>
     </nav>
-
-    <section class="hero" aria-labelledby="page-title">
-      <div class="poster-board">
-        <div class="tile tile-shell">
-          <img src="assets/ai-icon-sheet-b.png" alt="Server stack icon suggesting AI systems and infrastructure.">
-        </div>
-        <div class="tile tile-kicker">
-          <p>Faculty experiments for students</p>
-        </div>
-        <div class="tile tile-title">
-          <p class="the">The</p>
-          <h1 id="page-title">Context</h1>
-        </div>
-        <div class="tile tile-need">
-          <p>is all you need</p>
-        </div>
-        <div class="tile tile-author">
-          <p>Marc<br>Watkins</p>
-        </div>
-        <div class="tile tile-scene" aria-label="AI classroom icon sheet">
-          <img src="assets/ai-icon-sheet-b.png" alt="Illustrated AI education icon sheet with privacy, prompts, ethics, and classroom planning symbols.">
-        </div>
-      </div>
-
-      <div class="hero-copy">
-        <p class="eyebrow">Faculty AI experiment collection</p>
-        <h2>What faculty can build when AI is treated as a design material, not a magic button.</h2>
-        <p>These experiments invite students to slow down, disclose choices, test prompts, examine privacy, and build learning activities where context does the intellectual work.</p>
-        <div class="hero-actions">
-          <a class="primary-action" href="#experiments">Browse experiments</a>
-          <a class="secondary-action" href="https://marcwatkins.substack.com/" target="_blank" rel="noopener">Read Rhetorica</a>
-        </div>
-      </div>
-    </section>
   </header>
 
-  <main>
-    <section class="intro-band" id="classroom" aria-label="Classroom framing">
-      <div>
-        <span class="mini-label">Classroom premise</span>
-        <p>Each activity is meant to be opened, adapted, and discussed. The point is not simply that AI can produce an artifact; the point is that faculty can shape richer contexts for student judgment, reflection, collaboration, and critique.</p>
+  <main class="page-shell">
+    <section class="poster-hero" aria-labelledby="page-title">
+      <aside class="masthead-panel">
+        <div class="stamp-row">
+          <span class="stamp-icon"><img src="assets/icon-ai-literacy.png" alt=""></span>
+          <span class="stamp-word">Context</span>
+        </div>
+        <h1 id="page-title"><span>Context</span><span>is all</span><span>you need</span></h1>
+        <p>A gallery of classroom-ready AI experiments faculty can adapt for students.</p>
+        <p class="byline">By Marc Watkins</p>
+        <div class="utility-grid" aria-label="Classroom design verbs">
+          <span><img src="assets/icon-pause-before-prompt.png" alt="">Reflect</span>
+          <span><img src="assets/icon-ai-literacy.png" alt="">Discuss</span>
+          <span><img src="assets/icon-grove-planner.png" alt="">Adapt</span>
+          <span><img src="assets/icon-power-of-prompt.png" alt="">Share</span>
+        </div>
+      </aside>
+
+      <section class="gallery-stage" id="gallery" aria-label="Rotating experiment gallery">
+        <div class="gallery-heading">
+          <p class="eyebrow">Explore. Preview. Adapt.</p>
+          <p>Five ready-to-use activities built for your classroom.</p>
+        </div>
+
+        <div class="stage-controls">
+          <button class="round-button" type="button" data-spin="-1" aria-label="Previous experiment">
+            <span class="chevron left" aria-hidden="true"></span>
+          </button>
+          <div class="cylinder-wrap" aria-live="polite">
+            <div class="ring-shadow" aria-hidden="true"></div>
+            <div class="activity-ring" id="activity-ring"></div>
+          </div>
+          <button class="round-button" type="button" data-spin="1" aria-label="Next experiment">
+            <span class="chevron right" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="drag-note">
+          <span class="icon-sprite icon-hand" aria-hidden="true"></span>
+          <span>Drag to explore</span>
+          <strong>Click a card to preview</strong>
+        </div>
+
+        <div class="quick-actions" role="group" aria-label="Activity filters">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="planning">Planning</button>
+          <button type="button" class="chip" data-filter="literacy">AI Literacy</button>
+          <button type="button" class="chip" data-filter="reflection">Reflection</button>
+        </div>
+      </section>
+
+      <aside class="activity-list" aria-label="Activity descriptions">
+        <div id="activity-list"></div>
+      </aside>
+    </section>
+
+    <section class="preview-window" aria-labelledby="preview-title">
+      <div class="window-bar">
+        <div class="window-title">
+          <span class="status-dot"></span>
+          <strong>Live Preview</strong>
+        </div>
+        <div class="window-tools">
+          <a class="tool-button" id="open-link" href="#" target="_blank" rel="noopener">
+            <span class="icon-sprite icon-eye"></span>
+            <span>Preview</span>
+          </a>
+          <button class="tool-button primary" type="button" id="fullscreen-button">
+            <span class="icon-sprite icon-expand"></span>
+            <span>Fullscreen</span>
+          </button>
+        </div>
       </div>
-      <dl class="poster-stats">
-        <div>
-          <span class="stat-icon stat-server" aria-hidden="true"></span>
-          <dt>5</dt><dd>live experiments</dd>
+      <div class="preview-body">
+        <div class="preview-frame-wrap">
+          <img id="preview-image" src="assets/preview-pause-before-prompt.png" alt="Illustrated classroom preview for Pause Before You Prompt.">
+          <div class="live-embed">
+            <div class="live-embed-label">Embedded Activity</div>
+            <iframe id="preview-frame" title="Selected classroom experiment preview" loading="lazy" allowfullscreen></iframe>
+          </div>
         </div>
-        <div>
-          <span class="stat-icon stat-prompt" aria-hidden="true"></span>
-          <dt>AI</dt><dd>as context builder</dd>
-        </div>
-        <div>
-          <span class="stat-icon stat-privacy" aria-hidden="true"></span>
-          <dt>1</dt><dd>transparent disclosure</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="icon-showcase" aria-label="AI classroom visual vocabulary">
-      <figure class="icon-panel icon-panel-wide">
-        <img src="assets/ai-icon-sheet-b.png" alt="Server, quantum path, AI head, privacy, feature detection, compass, prompt, and collaboration icons connected in a visual grid.">
-        <figcaption>Learning systems, privacy, prompting, and collaboration become visible design materials.</figcaption>
-      </figure>
-      <figure class="icon-panel">
-        <img src="assets/ai-icon-sheet-a.png" alt="Visual grid of AI teaching icons including a server stack, AI head, lock, compass, pencil, prompt box, and network node.">
-        <figcaption>Each icon marks a classroom question students can examine.</figcaption>
-      </figure>
-    </section>
-
-    <section class="controls" aria-label="Gallery controls">
-      <div class="segmented" role="group" aria-label="Filter experiments">
-        <button type="button" class="filter-button active" data-filter="all">All</button>
-        <button type="button" class="filter-button" data-filter="planning">Planning</button>
-        <button type="button" class="filter-button" data-filter="literacy">AI Literacy</button>
-        <button type="button" class="filter-button" data-filter="reflection">Reflection</button>
+        <article class="preview-copy">
+          <p class="eyebrow" id="preview-type">Prompting judgment</p>
+          <h2 id="preview-title">Pause Before You Prompt</h2>
+          <p id="preview-description">A reflective checkpoint that asks students to consider purpose, policy, transparency, learning, and accountability before using AI.</p>
+          <div class="classroom-use">
+            <span class="icon-sprite icon-classroom" aria-hidden="true"></span>
+            <div>
+              <h3>Classroom Use</h3>
+              <p id="preview-classroom">Pair it with assignment instructions and require students to explain their decision before they submit AI-assisted work.</p>
+            </div>
+          </div>
+        </article>
       </div>
-      <a class="substack-pill" href="https://marcwatkins.substack.com/" target="_blank" rel="noopener">Rhetorica by Marc Watkins</a>
-    </section>
-
-    <section class="experiment-grid" id="experiments" aria-label="AI classroom experiment gallery">
-      <article class="experiment-card red" data-category="planning">
-        <div class="card-number">01</div>
-        <div class="card-art workshop">
-          <img src="assets/ai-icon-sheet-b.png" alt="Server stack icon representing workshop infrastructure and planning.">
-        </div>
-        <div class="card-copy">
-          <p class="card-type">Workshop design</p>
-          <h3>Interactive Workshop Builder</h3>
-          <p>An activity planner that helps faculty turn a topic into a sequenced workshop with goals, prompts, discussion moves, and takeaways.</p>
-          <p><strong>In class:</strong> Students can use the generated workshop as a draft learning plan, then critique what assumptions the AI made about audience, timing, and participation.</p>
-        </div>
-        <a class="card-link" href="https://mwatkins03-netizen.github.io/Interactive-Workshop-Builder-Claude-4.8-/" target="_blank" rel="noopener">Open experiment</a>
-      </article>
-
-      <article class="experiment-card blue" data-category="planning">
-        <div class="card-number">02</div>
-        <div class="card-art grove">
-          <img src="assets/ai-icon-sheet-a.png" alt="Compass and lever icon representing planning routes and direction.">
-        </div>
-        <div class="card-copy">
-          <p class="card-type">Learning path planner</p>
-          <h3>Grove Planner</h3>
-          <p>A planning space for arranging learning experiences into purposeful routes, from initial encounter to synthesis and reflection.</p>
-          <p><strong>In class:</strong> Faculty can ask students to map how a project should unfold, then compare student-designed pathways with AI-assisted pathways to discuss sequence and scaffolding.</p>
-        </div>
-        <a class="card-link" href="https://mwatkins03-netizen.github.io/Grove-Planner-Opus-4.8-/" target="_blank" rel="noopener">Open experiment</a>
-      </article>
-
-      <article class="experiment-card yellow" data-category="literacy">
-        <div class="card-number">03</div>
-        <div class="card-art privacy">
-          <img src="assets/ai-icon-sheet-a.png" alt="Lock, shield, and privacy icons representing data protection.">
-        </div>
-        <div class="card-copy">
-          <p class="card-type">Critical AI literacy</p>
-          <h3>Data Privacy and AI</h3>
-          <p>A classroom activity for surfacing what data students give to AI systems, what those systems may retain, and how privacy changes across tools and assignments.</p>
-          <p><strong>In class:</strong> Use it before AI-enabled work so students can identify sensitive information, discuss consent, and write a class norm for responsible tool use.</p>
-        </div>
-        <a class="card-link" href="https://mwatkins03-netizen.github.io/Data-Privacy-and-AI-Opus-4.8-/" target="_blank" rel="noopener">Open experiment</a>
-      </article>
-
-      <article class="experiment-card red wide" data-category="reflection">
-        <div class="card-number">04</div>
-        <div class="card-art pause">
-          <img src="assets/ai-icon-sheet-b.png" alt="Ethics review hand-and-eye icon representing reflective pause before prompting.">
-        </div>
-        <div class="card-copy">
-          <p class="card-type">Prompting judgment</p>
-          <h3>Pause Before You Prompt</h3>
-          <p>A reflective checkpoint that asks students to consider purpose, policy, transparency, learning, and accountability before using AI.</p>
-          <p><strong>In class:</strong> Pair it with assignment instructions and require students to explain their decision before they submit AI-assisted work. It turns AI use into a visible reasoning process.</p>
-        </div>
-        <a class="card-link" href="https://mwatkins03-netizen.github.io/Pause-Before-You-Prompt-Opus-4.8-/" target="_blank" rel="noopener">Open experiment</a>
-      </article>
-
-      <article class="experiment-card blue wide" data-category="literacy reflection">
-        <div class="card-number">05</div>
-        <div class="card-art prompt">
-          <img src="assets/ai-icon-sheet-a.png" alt="Prompt box and thought bubble icon representing prompt design.">
-        </div>
-        <div class="card-copy">
-          <p class="card-type">Prompt comparison</p>
-          <h3>The Power of a Prompt</h3>
-          <p>An experiment for showing how small changes in framing, audience, constraints, and evidence can reshape an AI response.</p>
-          <p><strong>In class:</strong> Students can revise a prompt in rounds, compare outputs, and name which contextual details improved the result or introduced new problems.</p>
-        </div>
-        <a class="card-link" href="https://mwatkins03-netizen.github.io/The-Power-of-a-Prompt-Opus-4.8-/" target="_blank" rel="noopener">Open experiment</a>
-      </article>
     </section>
 
     <section class="disclosure" id="disclosure" aria-labelledby="disclosure-title">
       <div>
-        <span class="mini-label">Transparent AI disclosure</span>
-        <h2 id="disclosure-title">Built with AI assistance and human editorial direction.</h2>
+        <span class="icon-sprite icon-info" aria-hidden="true"></span>
+        <h2 id="disclosure-title">AI Disclosure</h2>
       </div>
-      <p>This gallery, its layout, and its descriptive copy were created with generative AI assistance under Marc Watkins's direction and review. The linked activities are shared as teaching experiments for faculty adaptation, critique, and classroom use.</p>
+      <p>These experiments and this gallery were created with the help of AI tools and reviewed, adapted, and curated by Marc Watkins for classroom use.</p>
+      <a href="https://marcwatkins.substack.com/" target="_blank" rel="noopener">More writing and reflections: marcwatkins.substack.com</a>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>Curated and attributed to <strong>Marc Watkins</strong>.</p>
-    <a href="https://marcwatkins.substack.com/" target="_blank" rel="noopener">Rhetorica</a>
-  </footer>
+  <div class="fullscreen-modal" id="fullscreen-modal" hidden>
+    <div class="modal-bar">
+      <strong id="modal-title">Preview</strong>
+      <div>
+        <a class="tool-button" id="modal-open-link" href="#" target="_blank" rel="noopener">
+          <span class="icon-sprite icon-eye"></span>
+          <span>Open Tab</span>
+        </a>
+        <button class="tool-button primary" type="button" id="modal-close">
+          <span class="icon-sprite icon-close"></span>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+    <iframe id="modal-frame" title="Fullscreen selected experiment" allowfullscreen></iframe>
+  </div>
 
   <script>
-    const filterButtons = Array.from(document.querySelectorAll(".filter-button"));
-    const cards = Array.from(document.querySelectorAll(".experiment-card"));
+    const activities = [
+      {
+        title: "AI Literacy for Faculty",
+        shortTitle: "AI Literacy",
+        type: "Workshop design",
+        category: "literacy",
+        color: "blue",
+        icon: "assets/icon-ai-literacy.png",
+        previewImage: "assets/preview-ai-literacy.png",
+        url: "https://mwatkins03-netizen.github.io/Interactive-Workshop-Builder-Claude-4.8-/",
+        description: "Build live workshop sessions with goals, activities, QR links, embedded prompts, and shareable classroom materials.",
+        classroom: "Faculty can run interactive sessions, collect responses, project live results, and ask students to critique how the activity was structured."
+      },
+      {
+        title: "The Grove Planner",
+        shortTitle: "Grove Planner",
+        type: "Learning path planner",
+        category: "planning",
+        color: "yellow",
+        icon: "assets/icon-grove-planner.png",
+        previewImage: "assets/preview-grove-planner.png",
+        url: "https://mwatkins03-netizen.github.io/Grove-Planner-Opus-4.8-/",
+        description: "A student-friendly planner for time management, study routines, local device storage, and reflective planning.",
+        classroom: "Use it for coaching planning, organization, and metacognitive study habits before students begin a larger project."
+      },
+      {
+        title: "Data Privacy and AI",
+        shortTitle: "AI & Privacy",
+        type: "Critical AI literacy",
+        category: "literacy",
+        color: "sky",
+        icon: "assets/icon-data-privacy.png",
+        previewImage: "assets/preview-data-privacy.png",
+        url: "https://mwatkins03-netizen.github.io/Data-Privacy-and-AI-Opus-4.8-/",
+        description: "Interactive resources that help students understand data privacy, consent, and control when using AI.",
+        classroom: "Supports discussion, self-paced learning, and reflection on digital responsibility before AI-enabled coursework."
+      },
+      {
+        title: "Pause Before You Prompt",
+        shortTitle: "Pause Before You Prompt",
+        type: "Prompting judgment",
+        category: "reflection",
+        color: "red",
+        icon: "assets/icon-pause-before-prompt.png",
+        previewImage: "assets/preview-pause-before-prompt.png",
+        url: "https://mwatkins03-netizen.github.io/Pause-Before-You-Prompt-Opus-4.8-/",
+        description: "A guided reflection activity that helps students slow down and think before using AI.",
+        classroom: "Encourages intentional prompting, ethical use, disclosure, and classroom discussion around when AI helps or harms learning."
+      },
+      {
+        title: "The Power of a Prompt",
+        shortTitle: "Power of a Prompt",
+        type: "Prompt comparison",
+        category: "reflection literacy",
+        color: "navy",
+        icon: "assets/icon-power-of-prompt.png",
+        previewImage: "assets/preview-power-of-prompt.png",
+        url: "https://mwatkins03-netizen.github.io/The-Power-of-a-Prompt-Opus-4.8-/",
+        description: "An experiment for showing how audience, constraints, evidence, and framing reshape AI responses.",
+        classroom: "Students revise prompts in rounds, compare outputs, and name which contextual details improved the result or introduced new problems."
+      }
+    ];
+
+    const ring = document.querySelector("#activity-ring");
+    const list = document.querySelector("#activity-list");
+    const previewFrame = document.querySelector("#preview-frame");
+    const previewImage = document.querySelector("#preview-image");
+    const modalFrame = document.querySelector("#modal-frame");
+    const previewType = document.querySelector("#preview-type");
+    const previewTitle = document.querySelector("#preview-title");
+    const previewDescription = document.querySelector("#preview-description");
+    const previewClassroom = document.querySelector("#preview-classroom");
+    const openLink = document.querySelector("#open-link");
+    const modalOpenLink = document.querySelector("#modal-open-link");
+    const modalTitle = document.querySelector("#modal-title");
+    const modal = document.querySelector("#fullscreen-modal");
+    const fullscreenButton = document.querySelector("#fullscreen-button");
+    const closeModalButton = document.querySelector("#modal-close");
+    const spinButtons = Array.from(document.querySelectorAll("[data-spin]"));
+    const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+
+    let selectedIndex = 3;
+    let rotation = selectedIndex * -72;
+    let activeFilter = "all";
+    let dragStart = null;
+    let startRotation = 0;
+
+    function imageMarkup(src, alt, className) {
+      return `<img class="${className}" src="${src}" alt="${alt}">`;
+    }
+
+    function render() {
+      ring.innerHTML = activities.map((activity, index) => `
+        <button class="ring-card ${activity.color}" type="button" data-index="${index}" aria-label="Preview ${activity.title}">
+          <span class="ring-number">${String(index + 1).padStart(2, "0")}</span>
+          <span class="ring-icon">${imageMarkup(activity.icon, "", "activity-icon")}</span>
+          <strong>${activity.shortTitle}</strong>
+        </button>
+      `).join("");
+
+      list.innerHTML = activities.map((activity, index) => `
+        <button class="activity-summary" type="button" data-index="${index}">
+          <span class="summary-number ${activity.color}">${index + 1}</span>
+          ${imageMarkup(activity.icon, "", "summary-icon")}
+          <span>
+            <strong>${activity.title}</strong>
+            <small>${activity.description}</small>
+            <em>Classroom use: ${activity.classroom}</em>
+          </span>
+        </button>
+      `).join("");
+
+      ring.addEventListener("click", (event) => {
+        const card = event.target.closest(".ring-card");
+        if (!card) return;
+        selectActivity(Number(card.dataset.index));
+      });
+
+      list.addEventListener("click", (event) => {
+        const item = event.target.closest(".activity-summary");
+        if (!item) return;
+        selectActivity(Number(item.dataset.index));
+      });
+
+      updateRing();
+      updatePreview();
+    }
+
+    function updateRing() {
+      const angle = 360 / activities.length;
+      const visible = activeFilter === "all"
+        ? activities.map((_, index) => index)
+        : activities.map((activity, index) => activity.category.includes(activeFilter) ? index : null).filter((index) => index !== null);
+
+      Array.from(ring.children).forEach((card, index) => {
+        card.style.transform = `rotateY(${index * angle}deg) translateZ(var(--ring-radius))`;
+        card.classList.toggle("selected", index === selectedIndex);
+        card.classList.toggle("dimmed", !visible.includes(index));
+        card.tabIndex = visible.includes(index) ? 0 : -1;
+      });
+
+      ring.style.transform = `translateZ(calc(var(--ring-radius) * -1)) rotateY(${rotation}deg)`;
+
+      Array.from(list.children).forEach((item, index) => {
+        item.classList.toggle("selected", index === selectedIndex);
+        item.hidden = !visible.includes(index);
+      });
+    }
+
+    function updatePreview() {
+      const activity = activities[selectedIndex];
+      previewFrame.src = activity.url;
+      previewImage.src = activity.previewImage;
+      previewImage.alt = `Illustrated classroom preview for ${activity.title}.`;
+      modalFrame.src = activity.url;
+      previewType.textContent = activity.type;
+      previewTitle.textContent = activity.title;
+      previewDescription.textContent = activity.description;
+      previewClassroom.textContent = activity.classroom;
+      openLink.href = activity.url;
+      modalOpenLink.href = activity.url;
+      modalTitle.textContent = activity.title;
+    }
+
+    function selectActivity(index) {
+      selectedIndex = (index + activities.length) % activities.length;
+      rotation = selectedIndex * -72;
+      updateRing();
+      updatePreview();
+    }
+
+    spinButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const direction = Number(button.dataset.spin);
+        selectActivity(selectedIndex + direction);
+      });
+    });
 
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
+        activeFilter = button.dataset.filter;
         filterButtons.forEach((item) => item.classList.toggle("active", item === button));
-        cards.forEach((card) => {
-          const categories = card.dataset.category.split(" ");
-          card.hidden = filter !== "all" && !categories.includes(filter);
-        });
+        if (activeFilter !== "all" && !activities[selectedIndex].category.includes(activeFilter)) {
+          const next = activities.findIndex((activity) => activity.category.includes(activeFilter));
+          if (next >= 0) selectedIndex = next;
+          rotation = selectedIndex * -72;
+          updatePreview();
+        }
+        updateRing();
       });
     });
+
+    ring.addEventListener("pointerdown", (event) => {
+      dragStart = event.clientX;
+      startRotation = rotation;
+      ring.setPointerCapture(event.pointerId);
+      ring.classList.add("dragging");
+    });
+
+    ring.addEventListener("pointermove", (event) => {
+      if (dragStart === null) return;
+      const delta = event.clientX - dragStart;
+      rotation = startRotation + delta * 0.35;
+      ring.style.transform = `translateZ(calc(var(--ring-radius) * -1)) rotateY(${rotation}deg)`;
+    });
+
+    ring.addEventListener("pointerup", (event) => {
+      if (dragStart === null) return;
+      ring.releasePointerCapture(event.pointerId);
+      ring.classList.remove("dragging");
+      const angle = 360 / activities.length;
+      selectedIndex = Math.round(-rotation / angle);
+      selectActivity(selectedIndex);
+      dragStart = null;
+    });
+
+    fullscreenButton.addEventListener("click", async () => {
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      try {
+        if (modal.requestFullscreen) await modal.requestFullscreen();
+      } catch (error) {
+        // Browser fullscreen can be unavailable in embedded contexts; the modal still provides the large preview.
+      }
+    });
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    closeModalButton.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) closeModal();
+      if (event.key === "ArrowLeft") selectActivity(selectedIndex - 1);
+      if (event.key === "ArrowRight") selectActivity(selectedIndex + 1);
+    });
+
+    render();
   </script>
 </body>
 </html>
